@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Screener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+
+  <!-- ── SIDEBAR ─────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">Resume Screener</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-view="dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </button>
+      <button class="nav-btn" data-view="upload">
+        <span class="nav-icon">📤</span> Upload
+      </button>
+      <button class="nav-btn" data-view="filter">
+        <span class="nav-icon">🔍</span> Filter Skills
+      </button>
+      <button class="nav-btn" data-view="ai">
+        <span class="nav-icon">🤖</span> AI Assistant
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="scan-btn" id="scanBtn">
+        <span class="scan-icon">🔄</span> Scan Resumes
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        <span class="page-subtitle" id="pageSubtitle">All candidates ranked by AI score</span>
+      </div>
+      <div class="top-bar-right">
+        <div class="stats-pill" id="statsPill">Loading…</div>
+      </div>
+    </header>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ── VIEW: DASHBOARD ────────────────────────────── -->
+    <section class="view active" id="view-dashboard">
+      <div class="loader-wrap" id="dashLoader">
+        <div class="spinner"></div>
+        <p>Scanning resumes…</p>
+      </div>
+
+      <!-- Podium -->
+      <div class="podium-row" id="podiumRow" style="display:none"></div>
+
+      <!-- Full table -->
+      <div class="card table-card" id="tableCard" style="display:none">
+        <div class="card-header">
+          <h2>All Candidates</h2>
+          <input class="search-input" id="searchInput" type="text" placeholder="Search by name…" />
+        </div>
+        <div class="table-wrap">
+          <table class="cand-table" id="candTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Exp</th>
+                <th>Score</th>
+                <th>Skills</th>
+              </tr>
+            </thead>
+            <tbody id="candTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VIEW: UPLOAD ───────────────────────────────── -->
+    <section class="view" id="view-upload">
+      <div class="card upload-card">
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-icon">📁</div>
+          <p class="drop-label">Drop resume images here</p>
+          <p class="drop-sub">PNG, JPG, JPEG — multiple files supported</p>
+          <input type="file" id="fileInput" accept=".png,.jpg,.jpeg" multiple hidden />
+          <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+            Choose Files
+          </button>
+        </div>
+        <div class="upload-list" id="uploadList"></div>
+        <button class="btn-primary upload-submit" id="uploadBtn" disabled>
+          Upload & Scan
+        </button>
+      </div>
+    </section>
+
+    <!-- ── VIEW: FILTER ───────────────────────────────── -->
+    <section class="view" id="view-filter">
+      <div class="card filter-card">
+        <h2>Filter by Skill</h2>
+        <p class="filter-desc">Enter any skill to find matching candidates instantly.</p>
+        <div class="filter-input-row">
+          <input class="filter-input" id="filterInput" type="text" placeholder="e.g. python, agile, leadership…" />
+          <button class="btn-primary" id="filterBtn">Search</button>
+        </div>
+        <!-- Quick chips -->
+        <div class="chip-row" id="chipRow"></div>
+        <!-- Results -->
+        <div class="filter-results" id="filterResults"></div>
+      </div>
+    </section>
+
+    <!-- ── VIEW: AI CHAT ──────────────────────────────── -->
+    <section class="view" id="view-ai">
+      <div class="chat-wrap">
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot-msg">
+            <div class="msg-avatar">🤖</div>
+            <div class="msg-bubble">
+              Hi! I'm your <strong>Resume Screener</strong> AI powered by <strong>Llama 3</strong>.<br />
+              Ask me anything — e.g. <em>"Who knows Python?"</em> or <em>"Who is best for a manager role?"</em>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chatInput" type="text" placeholder="Ask about the candidates…" />
+          <button class="btn-send" id="sendBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" width="20" height="20">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
